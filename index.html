@@ -13,7 +13,47 @@ img{width:160px; height:160px; object-fit:cover; margin:8px; border-radius:10px;
 <body>
 <h1>🌱 Phytopathology</h1>
 <p>Study of Plant Diseases | Notes, Gallery & Learning</p>
+<h2>🔐 Register To View Video</h2>
+<p>Please register first to watch videos</p>
+
+<input type="text" id="name" placeholder="Your Name" style="padding:10px; width:90%; margin:5px;"><br>
+<input type="text" id="email" placeholder="Your Email" style="padding:10px; width:90%; margin:5px;"><br>
+<button onclick="register()" style="padding:10px 20px; background:#2e7d32; color:white; border:none; border-radius:10px;">Register</button>
+
+<p id="regMsg"></p>
+
+<div id="passwordBox" style="display:none;">
+<p>✅ Registered! Now enter password to unlock video:</p>
+<input type="password" id="pass" placeholder="Enter Password" style="padding:10px; width:90%; margin:5px;"><br>
+<button onclick="unlock()" style="padding:10px 20px; background:#ff9800; color:white; border:none; border-radius:10px;">Unlock Video</button>
+<p id="passMsg"></p>
+</div>
+
+<script>
+function register(){
+  var n = document.getElementById("name").value;
+  var e = document.getElementById("email").value;
+  if(n=="" || e==""){ alert("Please fill Name and Email"); return; }
+  document.getElementById("regMsg").innerHTML = "✅ Thanks "+n+"! Your password is: <b>Plant#6@92</b>";
+  document.getElementById("passwordBox").style.display="block";
+}
+function unlock(){
+  var p = document.getElementById("pass").value;
+  if(p=="Plant#6@92"){
+    document.getElementById("myVideo").style.display="block";
+    document.getElementById("passMsg").innerHTML="✅ Video Unlocked! Enjoy!";
+  } else {
+    document.getElementById("passMsg").innerHTML="❌ Wrong Password - Try Again";
+  }
+}
+</script>
+
+<div id="myVideo" style="display:none;">
 <h2>🎥 My Video</h2>
+<video width="100%" controls>
+  <source src="my-plant-video.mp4" type="video/mp4">
+</video>
+</div><h2>🎥 My Video</h2>0.+
 <video width="100%" controls>
   <source src="my-plant-video.mp4" type="video/mp4">
 </video>
